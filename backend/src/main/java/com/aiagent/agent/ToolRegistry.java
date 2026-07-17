@@ -1,9 +1,10 @@
-package com.aiagent.agent.tools;
+package com.aiagent.agent;
 
+import com.aiagent.agent.tools.Tool;
+import com.aiagent.agent.tools.ToolResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -12,14 +13,17 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
-@RequiredArgsConstructor
 public class ToolRegistry {
 
     private final Map<String, Tool> tools = new ConcurrentHashMap<>();
     private final ObjectMapper objectMapper;
 
-    public ToolRegistry(CalculatorTool calculator, DateTimeTool dateTime,
-                        WeatherTool weather, WebSearchTool webSearch) {
+    public ToolRegistry(ObjectMapper objectMapper,
+                        com.aiagent.agent.tools.CalculatorTool calculator,
+                        com.aiagent.agent.tools.DateTimeTool dateTime,
+                        com.aiagent.agent.tools.WeatherTool weather,
+                        com.aiagent.agent.tools.WebSearchTool webSearch) {
+        this.objectMapper = objectMapper;
         register(calculator);
         register(dateTime);
         register(weather);

@@ -3,6 +3,7 @@ package com.aiagent.agent;
 import com.aiagent.agent.tools.Tool;
 import com.aiagent.agent.tools.ToolResult;
 import com.aiagent.model.Agent;
+import com.aiagent.model.Conversation;
 import com.aiagent.model.Message;
 import com.aiagent.repository.MessageRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
